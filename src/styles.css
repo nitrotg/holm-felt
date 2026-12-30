@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #efe8dc;
+  --color-sheet: #f7f3eb;
+  --color-ink: #1a1814;
+  --color-cream: #f3ead8;
+  --color-pine: #1e3a32;
+  --color-brass: #8a6a32;
+  --color-muted: #6b645b;
+  --color-line: #d4cbbd;
+
+  --font-sans: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-cream);
+  }
+  button {
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+}
+
+.spine {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.field:focus-within {
+  border-bottom-color: var(--color-ink);
+}
+.field-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  background: transparent;
+  padding: 0.15rem 0 0.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  outline: none;
+}
+.field textarea {
+  resize: none;
+  min-height: 2.75rem;
+}
+.field input:disabled,
+.field textarea:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--color-ink);
+}
+
+.pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  padding: 0;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--color-cream);
+  touch-action: none;
+  user-select: none;
+}
+.pin[data-on="true"] {
+  background: var(--color-brass);
+  color: var(--color-ink);
+  z-index: 3;
+}
+.pin:active {
+  cursor: grabbing;
+}
+
+.ledger-row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  padding: 1rem 0.25rem;
+  text-align: left;
+}
+@media (min-width: 640px) {
+  .ledger-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 1.25rem;
+  }
+}
+.ledger-row[data-on="true"] {
+  background: var(--color-sheet);
+  box-shadow: inset 3px 0 0 var(--color-brass);
+}
+
+.inset-mark {
+  background: var(--color-sheet);
+  box-shadow: inset 3px 0 0 var(--color-brass);
+}
